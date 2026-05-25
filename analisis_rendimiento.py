@@ -7,10 +7,12 @@ from codigo_optimizado import buscar_primos_optimizado
 
 limite = 100000
 
+# Medición del entorno original
 inicio_orig = time.time()
 buscar_primos_original(limite)
 tiempo_orig = time.time() - inicio_orig
 
+# Medición del entorno optimizado
 inicio_opt = time.time()
 buscar_primos_optimizado(limite)
 tiempo_opt = time.time() - inicio_opt
@@ -18,12 +20,10 @@ tiempo_opt = time.time() - inicio_opt
 print(f"Tiempo Original: {tiempo_orig:.4f}s")
 print(f"Tiempo Optimizado: {tiempo_opt:.6f}s")
 
-print("\nGenerando profiling del código optimizado...")
+# Enrutamiento del reporte estático cProfile
 cProfile.runctx('buscar_primos_optimizado(limite)', globals(), locals(), 'profiling_optimizado.txt')
 
-p = pstats.Stats('profiling_optimizado.txt')
-p.sort_stats('tottime').print_stats(5)
-
+# Renderizado de la gráfica comparativa de barras
 etiquetas = ['Original', 'Optimizado']
 tiempos = [tiempo_orig, tiempo_opt]
 

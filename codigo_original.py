@@ -4,7 +4,6 @@ def buscar_primos_original(limite):
     primos = []
     for n in range(2, limite + 1):
         es_primo = True
-        # Bucle ineficiente: itera por todos los números menores a 'n'
         for i in range(2, n):
             if n % i == 0:
                 es_primo = False
